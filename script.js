@@ -71,6 +71,66 @@ const photos = [
     caption: "За разговорами время летит незаметно",
     category: "together",
   },
+  {
+    src: "assets/5836967994330911549.jpg",
+    alt: "Портрет друга в чёрной куртке",
+    caption: "Мгновение на память",
+    category: "portraits",
+  },
+  {
+    src: "assets/5836967994330911550.jpg",
+    alt: "Друг на фоне ночного города",
+    caption: "Вечерние огни и хорошее настроение",
+    category: "portraits",
+  },
+  {
+    src: "assets/5836967994330911551.jpg",
+    alt: "Друзья сделали близкое совместное фото",
+    caption: "Дружба — быть рядом",
+    category: "together",
+  },
+  {
+    src: "assets/5836967994330911553.jpg",
+    alt: "Друзья вместе в белых рубашках",
+    caption: "Вместе в любой день",
+    category: "together",
+  },
+  {
+    src: "assets/5836967994330911554.jpg",
+    alt: "Друзья отдыхают и улыбаются",
+    caption: "Поддержка и забота",
+    category: "together",
+  },
+  {
+    src: "assets/5836967994330911555.jpg",
+    alt: "Друзья вместе в аудитории",
+    caption: "Перерыв между занятиями",
+    category: "study",
+  },
+  {
+    src: "assets/5836967994330911556.jpg",
+    alt: "Друзья позируют в университетской аудитории",
+    caption: "Университетские будни",
+    category: "study",
+  },
+  {
+    src: "assets/5836967994330911557.jpg",
+    alt: "Друзья гуляют вечером по городу",
+    caption: "Городские огни и общие истории",
+    category: "together",
+  },
+  {
+    src: "assets/5836967994330911558.jpg",
+    alt: "Друзья фотографируются на улице",
+    caption: "Солнечный день вместе",
+    category: "together",
+  },
+  {
+    src: "assets/5836967994330911559.jpg",
+    alt: "Друзья проводят время вместе",
+    caption: "Ещё один вечер в хорошей компании",
+    category: "together",
+  },
 ];
 
 const grid = document.querySelector("#photo-grid");
