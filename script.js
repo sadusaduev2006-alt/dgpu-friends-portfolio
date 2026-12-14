@@ -131,16 +131,39 @@ const photos = [
     caption: "Ещё один вечер в хорошей компании",
     category: "together",
   },
+  {
+    src: "assets/8b346d73-710f-4aa1-bb07-8900b8ee9430.jpg",
+    alt: "Портрет друга в лифте",
+    caption: "Кадр перед встречей",
+    category: "portraits",
+  },
+  {
+    src: "assets/6b30bdf8-ef4d-4021-be64-7e32c5264b2a.jpg",
+    alt: "Два друга вместе в университетском коридоре",
+    caption: "Рядом в любой день",
+    category: "together",
+  },
+  {
+    src: "assets/58882393-3ed6-43fc-b6b2-886928d82dad.jpg",
+    alt: "Трое друзей фотографируются вместе",
+    caption: "Все вместе — лучший кадр",
+    category: "together",
+  },
 ];
 
 const grid = document.querySelector("#photo-grid");
 const count = document.querySelector("#photo-count");
 const filterButtons = document.querySelectorAll(".filter-button");
+const hero = document.querySelector(".hero");
+const heroImage = document.querySelector("#hero-image");
+const heroSlideCount = document.querySelector("#hero-slide-count");
 const lightbox = document.querySelector("#lightbox");
 const lightboxImage = document.querySelector(".lightbox-image");
 const lightboxCaption = document.querySelector(".lightbox-caption");
 let visiblePhotos = photos;
 let currentPhoto = 0;
+let currentHeroPhoto = 0;
+let heroTimer;
 
 function renderPhotos(filter = "all") {
   visiblePhotos = filter === "all" ? photos : photos.filter((photo) => photo.category === filter);
@@ -192,6 +215,52 @@ function moveLightbox(direction) {
   updateLightbox();
 }
 
+function showHeroPhoto(index) {
+  currentHeroPhoto = (index + photos.length) % photos.length;
+  const photo = photos[currentHeroPhoto];
+  const nextImage = new Image();
+
+  heroImage.classList.add("is-changing");
+  nextImage.onload = () => {
+    heroImage.src = photo.src;
+    heroImage.alt = photo.alt;
+    heroSlideCount.textContent = `${String(currentHeroPhoto + 1).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")}`;
+    requestAnimationFrame(() => heroImage.classList.remove("is-changing"));
+  };
+  nextImage.onerror = () => {
+    heroImage.classList.remove("is-changing");
+  };
+  nextImage.src = photo.src;
+}
+
+function stopHeroAutoplay() {
+  window.clearInterval(heroTimer);
+}
+
+function startHeroAutoplay() {
+  stopHeroAutoplay();
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.hidden) return;
+  heroTimer = window.setInterval(() => {
+    showHeroPhoto(currentHeroPhoto + 1);
+  }, 6000);
+}
+
+document.querySelector("#hero-prev").addEventListener("click", () => {
+  showHeroPhoto(currentHeroPhoto - 1);
+  startHeroAutoplay();
+});
+document.querySelector("#hero-next").addEventListener("click", () => {
+  showHeroPhoto(currentHeroPhoto + 1);
+  startHeroAutoplay();
+});
+hero.addEventListener("mouseenter", stopHeroAutoplay);
+hero.addEventListener("mouseleave", startHeroAutoplay);
+hero.addEventListener("focusin", stopHeroAutoplay);
+hero.addEventListener("focusout", (event) => {
+  if (!hero.contains(event.relatedTarget)) startHeroAutoplay();
+});
+document.addEventListener("visibilitychange", startHeroAutoplay);
+
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     filterButtons.forEach((item) => {
@@ -219,3 +288,4 @@ document.addEventListener("keydown", (event) => {
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 renderPhotos();
+startHeroAutoplay();

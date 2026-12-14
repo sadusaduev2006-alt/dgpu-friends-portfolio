@@ -131,6 +131,11 @@ button {
   object-fit: cover;
   object-position: center 42%;
   animation: image-reveal 1.2s ease both;
+  transition: opacity 350ms ease;
+}
+
+.hero-image.is-changing {
+  opacity: 0;
 }
 
 .hero-shade {
@@ -239,6 +244,44 @@ h2 em {
   font-size: 9px;
   letter-spacing: 0.13em;
   text-transform: uppercase;
+}
+
+.hero-caption-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.hero-slide-count {
+  color: var(--accent);
+}
+
+.hero-controls {
+  position: absolute;
+  z-index: 2;
+  right: max(6.5vw, calc((100vw - var(--content-width)) / 2));
+  bottom: 67px;
+  display: flex;
+  gap: 8px;
+}
+
+.hero-control {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(17, 17, 15, 0.36);
+  color: white;
+  cursor: pointer;
+  font-size: 19px;
+  backdrop-filter: blur(5px);
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.hero-control:hover {
+  border-color: var(--accent);
+  background: rgba(196, 165, 116, 0.9);
 }
 
 .hero-stamp {
@@ -732,6 +775,20 @@ h2 em {
     right: 25px;
     left: 25px;
     font-size: 8px;
+  }
+
+  .hero-caption-right {
+    gap: 9px;
+  }
+
+  .hero-controls {
+    right: 25px;
+    bottom: 66px;
+  }
+
+  .hero-control {
+    width: 39px;
+    height: 39px;
   }
 
   .section-wrap {

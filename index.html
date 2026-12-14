@@ -37,8 +37,9 @@
       <section class="hero" id="home" aria-labelledby="hero-title">
         <img
           class="hero-image"
+          id="hero-image"
           src="assets/926e1c80-9856-40dd-85b2-e84367f20119.jpg"
-          alt="Друзья вместе в университете"
+          alt="Два друга фотографируются в университете"
           fetchpriority="high"
         />
         <div class="hero-shade"></div>
@@ -55,7 +56,14 @@
         </div>
         <div class="hero-caption">
           <span>ДГПУ · Воспоминания</span>
-          <span>01 / НАША ИСТОРИЯ</span>
+          <div class="hero-caption-right">
+            <span class="hero-slide-count" id="hero-slide-count" aria-live="polite">01 / 25</span>
+            <span>НАША ИСТОРИЯ</span>
+          </div>
+        </div>
+        <div class="hero-controls" role="group" aria-label="Перелистывание фотографий на главном экране">
+          <button class="hero-control" id="hero-prev" type="button" aria-label="Предыдущая фотография">←</button>
+          <button class="hero-control" id="hero-next" type="button" aria-label="Следующая фотография">→</button>
         </div>
         <span class="hero-stamp" aria-hidden="true">ДРУЗЬЯ<br />НАВСЕГДА</span>
       </section>
