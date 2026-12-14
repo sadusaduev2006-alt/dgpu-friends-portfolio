@@ -27,6 +27,7 @@
         <a href="#story">О нас</a>
         <a href="#gallery">Фотографии</a>
         <a href="#friends">Друзья</a>
+        <a href="#memories">Воспоминания</a>
       </nav>
       <a class="header-link" href="#gallery">
         Смотреть фото <span aria-hidden="true">↗</span>
@@ -139,9 +140,43 @@
           </p>
         </div>
         <div class="friends-list">
-          <div class="friend"><span class="friend-index">01</span><span class="friend-name">Саду</span><span class="friend-note">Друг и часть нашей истории</span><span class="friend-mark">✳</span></div>
-          <div class="friend"><span class="friend-index">02</span><span class="friend-name">Хайбула</span><span class="friend-note">Друг и часть нашей истории</span><span class="friend-mark">✳</span></div>
-          <div class="friend"><span class="friend-index">03</span><span class="friend-name">Вепа</span><span class="friend-note">Друг и часть нашей истории</span><span class="friend-mark">✳</span></div>
+          <article class="friend">
+            <span class="friend-index">01</span>
+            <h3 class="friend-name">Саду</h3>
+            <p class="friend-note">Голос разума. Иногда. Друг, который знает, где столовая и как закрыть сессию.</p>
+            <span class="friend-mark" aria-hidden="true">✳</span>
+          </article>
+          <article class="friend">
+            <span class="friend-index">02</span>
+            <h3 class="friend-name">Хайбула</h3>
+            <p class="friend-note">Хранитель мемов и хорошего настроения. Рассмешит даже на самой скучной паре.</p>
+            <span class="friend-mark" aria-hidden="true">✳</span>
+          </article>
+          <article class="friend">
+            <span class="friend-index">03</span>
+            <h3 class="friend-name">Вепа</h3>
+            <p class="friend-note">Тот, кто опаздывает, но приходит. Друг, ради которого стоит подождать.</p>
+            <span class="friend-mark" aria-hidden="true">✳</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="memories-section" id="memories">
+        <div class="section-wrap">
+          <div class="section-kicker"><span>04</span> ТЁПЛЫЕ СЛОВА</div>
+          <div class="memories-heading">
+            <div>
+              <h2>Оставь здесь<br /><em>свою историю.</em></h2>
+              <p>Напиши о моменте, который хочется сохранить.</p>
+            </div>
+            <button class="button button-light" id="open-memory-form" type="button">
+              Добавить воспоминание <span aria-hidden="true">＋</span>
+            </button>
+          </div>
+          <p class="memory-storage-note">
+            Записи сохраняются только в этом браузере и видны только на этом устройстве.
+          </p>
+          <div class="memory-list" id="memory-list" aria-live="polite"></div>
         </div>
       </section>
 
@@ -169,6 +204,35 @@
         <figcaption class="lightbox-caption"></figcaption>
       </figure>
       <button class="lightbox-arrow lightbox-next" type="button" aria-label="Следующее фото">→</button>
+    </dialog>
+
+    <dialog class="memory-dialog" id="memory-dialog" aria-labelledby="memory-dialog-title">
+      <button class="memory-dialog-close" type="button" aria-label="Закрыть окно">×</button>
+      <div class="memory-gate">
+        <p class="section-kicker"><span>НЕБОЛЬШАЯ ПРОВЕРКА</span></p>
+        <h2 id="memory-dialog-title">Какая фамилия<br />у Саду?</h2>
+        <p class="memory-dialog-copy">Ответь правильно, чтобы открыть форму воспоминаний.</p>
+        <form id="memory-gate-form">
+          <label for="memory-gate-answer">Фамилия</label>
+          <input id="memory-gate-answer" name="answer" autocomplete="off" required />
+          <p class="form-message" id="gate-message" role="status"></p>
+          <button class="button button-light" type="submit">Продолжить <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+      <div class="memory-form-stage" hidden>
+        <p class="section-kicker"><span>ТВОЯ ИСТОРИЯ</span></p>
+        <h2 id="memory-form-title">Добавить воспоминание</h2>
+        <form id="memory-form">
+          <label for="memory-name">Как тебя зовут?</label>
+          <input id="memory-name" name="name" maxlength="40" autocomplete="name" required />
+          <label for="memory-title">Название или повод</label>
+          <input id="memory-title" name="title" maxlength="70" placeholder="Например: после пары" required />
+          <label for="memory-text">Что хочется вспомнить?</label>
+          <textarea id="memory-text" name="text" rows="4" maxlength="500" required></textarea>
+          <p class="form-message" id="memory-message" role="status"></p>
+          <button class="button button-light" type="submit">Сохранить у себя <span aria-hidden="true">↗</span></button>
+        </form>
+      </div>
     </dialog>
 
     <script src="script.js"></script>

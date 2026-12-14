@@ -157,6 +157,13 @@ const filterButtons = document.querySelectorAll(".filter-button");
 const hero = document.querySelector(".hero");
 const heroImage = document.querySelector("#hero-image");
 const heroSlideCount = document.querySelector("#hero-slide-count");
+const memoryDialog = document.querySelector("#memory-dialog");
+const memoryGate = document.querySelector(".memory-gate");
+const memoryFormStage = document.querySelector(".memory-form-stage");
+const memoryGateForm = document.querySelector("#memory-gate-form");
+const memoryForm = document.querySelector("#memory-form");
+const memoryList = document.querySelector("#memory-list");
+const memoryStorageKey = "dgpu-friends-memories";
 const lightbox = document.querySelector("#lightbox");
 const lightboxImage = document.querySelector(".lightbox-image");
 const lightboxCaption = document.querySelector(".lightbox-caption");
@@ -164,6 +171,7 @@ let visiblePhotos = photos;
 let currentPhoto = 0;
 let currentHeroPhoto = 0;
 let heroTimer;
+let revealObserver;
 
 function renderPhotos(filter = "all") {
   visiblePhotos = filter === "all" ? photos : photos.filter((photo) => photo.category === filter);
@@ -190,6 +198,7 @@ function renderPhotos(filter = "all") {
     arrow.textContent = "↗";
     caption.append(title, arrow);
     button.append(image, caption);
+    observeReveal(button);
     button.addEventListener("click", () => openLightbox(index));
     grid.append(button);
   });
@@ -245,6 +254,176 @@ function startHeroAutoplay() {
   }, 6000);
 }
 
+function observeReveal(element) {
+  if (!revealObserver) return;
+  element.classList.add("reveal");
+  revealObserver.observe(element);
+}
+
+function setupRevealAnimations() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(
+    ".intro-grid, .memory-strip, .gallery-heading, .gallery-toolbar, .friends-heading, .friend, .memories-heading, .memory-storage-note, .closing",
+  ).forEach((element, index) => {
+    element.style.setProperty("--reveal-delay", `${(index % 4) * 70}ms`);
+    observeReveal(element);
+  });
+}
+
+function setupHeroParallax() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let scheduled = false;
+
+  const updateScrollParallax = () => {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      const bounds = hero.getBoundingClientRect();
+      const offset = Math.max(-28, Math.min(28, -bounds.top * 0.07));
+      heroImage.style.setProperty("--hero-parallax-y", `${offset}px`);
+      scheduled = false;
+    });
+  };
+
+  window.addEventListener("scroll", updateScrollParallax, { passive: true });
+  hero.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    const bounds = hero.getBoundingClientRect();
+    const offsetX = ((event.clientX - bounds.left) / bounds.width - 0.5) * -10;
+    const offsetY = ((event.clientY - bounds.top) / bounds.height - 0.5) * -7;
+    heroImage.style.setProperty("--hero-parallax-x", `${offsetX}px`);
+    heroImage.style.setProperty("--hero-parallax-y", `${offsetY}px`);
+  });
+  hero.addEventListener("pointerleave", () => {
+    heroImage.style.setProperty("--hero-parallax-x", "0px");
+    updateScrollParallax();
+  });
+  updateScrollParallax();
+}
+
+function loadMemories() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(memoryStorageKey) || "[]");
+    if (!Array.isArray(stored)) throw new TypeError("Saved memories are not a list.");
+    return stored.filter((entry) =>
+      entry
+      && typeof entry.name === "string"
+      && typeof entry.title === "string"
+      && typeof entry.text === "string"
+      && typeof entry.date === "string",
+    );
+  } catch (error) {
+    memoryList.replaceChildren();
+    const message = document.createElement("p");
+    message.className = "memory-error";
+    message.textContent = "Не удалось прочитать сохранённые записи в этом браузере.";
+    memoryList.append(message);
+    console.error("Could not load saved memories:", error);
+    return null;
+  }
+}
+
+function renderMemories() {
+  const memories = loadMemories();
+  if (memories === null) return;
+  memoryList.replaceChildren();
+
+  if (memories.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "memory-empty";
+    empty.textContent = "Пока здесь тихо. Добавь первое воспоминание.";
+    memoryList.append(empty);
+    return;
+  }
+
+  memories.slice().reverse().forEach((memory) => {
+    const card = document.createElement("article");
+    card.className = "memory-card";
+    const title = document.createElement("h3");
+    title.textContent = memory.title;
+    const text = document.createElement("p");
+    text.textContent = memory.text;
+    const footer = document.createElement("div");
+    footer.className = "memory-card-footer";
+    const author = document.createElement("span");
+    author.textContent = memory.name;
+    const date = document.createElement("time");
+    date.dateTime = memory.date;
+    date.textContent = new Date(memory.date).toLocaleDateString("ru-RU");
+    footer.append(author, date);
+    card.append(title, text, footer);
+    memoryList.append(card);
+    observeReveal(card);
+  });
+}
+
+document.querySelector("#open-memory-form").addEventListener("click", () => {
+  memoryGate.hidden = false;
+  memoryFormStage.hidden = true;
+  memoryGateForm.reset();
+  document.querySelector("#gate-message").textContent = "";
+  memoryDialog.showModal();
+});
+
+document.querySelector(".memory-dialog-close").addEventListener("click", () => memoryDialog.close());
+
+memoryGateForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const answer = new FormData(memoryGateForm).get("answer").trim().toLocaleLowerCase("ru-RU");
+  if (answer !== "садуев") {
+    document.querySelector("#gate-message").textContent = "Пока не угадал. Попробуй ещё раз.";
+    return;
+  }
+
+  memoryGate.hidden = true;
+  memoryFormStage.hidden = false;
+  document.querySelector("#memory-name").focus();
+});
+
+memoryForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const message = document.querySelector("#memory-message");
+  const memories = loadMemories();
+  if (memories === null) {
+    message.textContent = "Не удалось сохранить запись: проверьте настройки браузера.";
+    return;
+  }
+
+  if (memories.length >= 50) {
+    message.textContent = "Достигнут лимит в 50 записей в этом браузере.";
+    return;
+  }
+
+  const formData = new FormData(memoryForm);
+  const entry = {
+    name: formData.get("name").trim(),
+    title: formData.get("title").trim(),
+    text: formData.get("text").trim(),
+    date: new Date().toISOString(),
+  };
+
+  try {
+    localStorage.setItem(memoryStorageKey, JSON.stringify([...memories, entry]));
+  } catch (error) {
+    message.textContent = "Браузер не смог сохранить запись. Проверьте свободное место и настройки.";
+    console.error("Could not save memory:", error);
+    return;
+  }
+
+  memoryForm.reset();
+  renderMemories();
+  memoryDialog.close();
+});
+
 document.querySelector("#hero-prev").addEventListener("click", () => {
   showHeroPhoto(currentHeroPhoto - 1);
   startHeroAutoplay();
@@ -287,5 +466,8 @@ document.addEventListener("keydown", (event) => {
 });
 
 document.querySelector("#year").textContent = new Date().getFullYear();
+setupRevealAnimations();
+setupHeroParallax();
 renderPhotos();
+renderMemories();
 startHeroAutoplay();
