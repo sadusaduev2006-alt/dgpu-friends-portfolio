@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Фотоистория Саду, Хайбулы и Вепы — дружба, учёба и воспоминания о ДГПУ."
+    />
+    <meta name="theme-color" content="#11110f" />
+    <title>Наша история — Саду, Хайбула и Вепа</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#home" aria-label="На главную">
+        <span class="wordmark-icon">Д</span>
+        <span>Наша история</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#story">О нас</a>
+        <a href="#gallery">Фотографии</a>
+        <a href="#friends">Друзья</a>
+      </nav>
+      <a class="header-link" href="#gallery">
+        Смотреть фото <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <img
+          class="hero-image"
+          src="assets/926e1c80-9856-40dd-85b2-e84367f20119.jpg"
+          alt="Друзья вместе в университете"
+          fetchpriority="high"
+        />
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> История нашей дружбы</p>
+          <h1 id="hero-title">Дружба,<br />которая <em>остаётся.</em></h1>
+          <p class="hero-copy">
+            Саду, Хайбула и Вепа. Учёба в ДГПУ, общие дни и моменты,
+            к которым хочется возвращаться.
+          </p>
+          <a class="button button-light" href="#story">
+            Листать историю <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <div class="hero-caption">
+          <span>ДГПУ · Воспоминания</span>
+          <span>01 / НАША ИСТОРИЯ</span>
+        </div>
+        <span class="hero-stamp" aria-hidden="true">ДРУЗЬЯ<br />НАВСЕГДА</span>
+      </section>
+
+      <section class="intro section-wrap" id="story">
+        <div class="section-kicker"><span>01</span> НЕМНОГО О НАС</div>
+        <div class="intro-grid">
+          <h2>Одни стены.<br />Тысячи <em>историй.</em></h2>
+          <div class="intro-copy">
+            <p>
+              Когда-то нас объединил ДГПУ. Между занятиями, разговорами и
+              обычными днями появились воспоминания, которые теперь хочется
+              сохранить.
+            </p>
+            <p>
+              Этот небольшой фотоальбом — о нашей дружбе и людях, рядом с
+              которыми студенческие годы стали особенными.
+            </p>
+            <a class="text-link" href="#gallery">
+              Перейти к фотографиям <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+        <div class="memory-strip" aria-label="О чём эта история">
+          <div class="memory-item">
+            <span class="memory-number">01</span>
+            <span>Дружба</span>
+          </div>
+          <div class="memory-item">
+            <span class="memory-number">02</span>
+            <span>Студенческие годы</span>
+          </div>
+          <div class="memory-item">
+            <span class="memory-number">03</span>
+            <span>Общие моменты</span>
+          </div>
+          <div class="memory-item">
+            <span class="memory-number">04</span>
+            <span>Воспоминания</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery-section" id="gallery">
+        <div class="section-wrap">
+          <div class="gallery-heading">
+            <div>
+              <div class="section-kicker"><span>02</span> ФОТОАЛЬБОМ</div>
+              <h2>Моменты, которые <em>с нами.</em></h2>
+            </div>
+            <p>Листай, вспоминай, улыбайся.</p>
+          </div>
+          <div class="gallery-toolbar">
+            <div class="filters" role="group" aria-label="Фильтр фотографий">
+              <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Все фото</button>
+              <button class="filter-button" type="button" data-filter="together" aria-pressed="false">Вместе</button>
+              <button class="filter-button" type="button" data-filter="study" aria-pressed="false">Учёба</button>
+              <button class="filter-button" type="button" data-filter="portraits" aria-pressed="false">Портреты</button>
+            </div>
+            <span class="photo-count" id="photo-count" aria-live="polite"></span>
+          </div>
+          <div class="photo-grid" id="photo-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="friends-section section-wrap" id="friends">
+        <div class="section-kicker"><span>03</span> НАШ КРУГ</div>
+        <div class="friends-heading">
+          <h2>Три имени.<br /><em>Одна история.</em></h2>
+          <p>
+            Разные характеры, общие воспоминания и дружба, которая началась
+            в студенческие годы.
+          </p>
+        </div>
+        <div class="friends-list">
+          <div class="friend"><span class="friend-index">01</span><span class="friend-name">Саду</span><span class="friend-note">Друг и часть нашей истории</span><span class="friend-mark">✳</span></div>
+          <div class="friend"><span class="friend-index">02</span><span class="friend-name">Хайбула</span><span class="friend-note">Друг и часть нашей истории</span><span class="friend-mark">✳</span></div>
+          <div class="friend"><span class="friend-index">03</span><span class="friend-name">Вепа</span><span class="friend-note">Друг и часть нашей истории</span><span class="friend-mark">✳</span></div>
+        </div>
+      </section>
+
+      <section class="closing">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Продолжение следует</p>
+        <h2>Лучшие истории<br />ещё <em>впереди.</em></h2>
+        <a class="button button-light" href="#home">Наверх <span aria-hidden="true">↑</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark" href="#home">
+        <span class="wordmark-icon">Д</span>
+        <span>Наша история</span>
+      </a>
+      <p>Сделано с теплом · ДГПУ</p>
+      <span>© <span id="year"></span></span>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Просмотр фотографии">
+      <button class="lightbox-close" type="button" aria-label="Закрыть фотографию">×</button>
+      <button class="lightbox-arrow lightbox-prev" type="button" aria-label="Предыдущее фото">←</button>
+      <figure>
+        <img class="lightbox-image" src="" alt="" />
+        <figcaption class="lightbox-caption"></figcaption>
+      </figure>
+      <button class="lightbox-arrow lightbox-next" type="button" aria-label="Следующее фото">→</button>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
