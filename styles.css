@@ -112,7 +112,8 @@ button {
 .hero {
   position: relative;
   display: flex;
-  min-height: min(790px, 100svh);
+  min-height: 100vh;
+  min-height: 100svh;
   align-items: center;
   overflow: hidden;
   padding: 120px max(10vw, calc((100vw - 1060px) / 2)) 105px;
@@ -967,8 +968,8 @@ h2 em {
   }
 
   .hero {
-    min-height: 720px;
-    min-height: 92svh;
+    min-height: 100vh;
+    min-height: 100svh;
     padding: 115px 28px 95px;
   }
 
