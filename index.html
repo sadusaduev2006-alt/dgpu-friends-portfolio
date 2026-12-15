@@ -127,6 +127,12 @@
             <span class="photo-count" id="photo-count" aria-live="polite"></span>
           </div>
           <div class="photo-grid" id="photo-grid" aria-live="polite"></div>
+          <div class="photo-submission">
+            <p>Есть фото, которого не хватает в альбоме?</p>
+            <button class="button button-light" id="open-photo-gate" type="button">
+              Предложить фото <span aria-hidden="true">＋</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -232,6 +238,38 @@
           <p class="form-message" id="memory-message" role="status"></p>
           <button class="button button-light" type="submit">Сохранить у себя <span aria-hidden="true">↗</span></button>
         </form>
+      </div>
+    </dialog>
+
+    <dialog class="memory-dialog" id="photo-gate-dialog" aria-labelledby="photo-gate-title">
+      <button class="memory-dialog-close photo-dialog-close" type="button" aria-label="Закрыть окно">×</button>
+      <div class="photo-gate-stage">
+        <p class="section-kicker"><span>НЕБОЛЬШАЯ ПРОВЕРКА</span></p>
+        <h2 id="photo-gate-title">Какая фамилия<br />у Вепы?</h2>
+        <p class="memory-dialog-copy">Ответь правильно, чтобы предложить фотографию для альбома.</p>
+        <form id="photo-gate-form">
+          <label for="photo-gate-answer">Фамилия</label>
+          <input id="photo-gate-answer" name="answer" autocomplete="off" required />
+          <p class="form-message" id="photo-gate-message" role="status"></p>
+          <button class="button button-light" type="submit">Продолжить <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+      <div class="photo-submit-stage" hidden>
+        <p class="section-kicker"><span>ПРЕДЛОЖЕНИЕ ДЛЯ АЛЬБОМА</span></p>
+        <h2>Отправить фото</h2>
+        <p class="memory-dialog-copy">
+          Откроется GitHub. Создай заявку, затем прикрепи фотографию в комментарии к ней.
+          После проверки мы вручную добавим её в альбом.
+        </p>
+        <a
+          class="button button-light"
+          href="https://github.com/sadusaduev2006-alt/dgpu-friends-portfolio/issues/new?template=photo-submission.yml"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Перейти в GitHub <span aria-hidden="true">↗︎</span>
+        </a>
+        <p class="photo-submission-note">Заявка и загруженное фото будут публичны. Публикуй снимки только с согласия изображённых на них людей.</p>
       </div>
     </dialog>
 

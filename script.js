@@ -164,6 +164,10 @@ const memoryGateForm = document.querySelector("#memory-gate-form");
 const memoryForm = document.querySelector("#memory-form");
 const memoryList = document.querySelector("#memory-list");
 const memoryStorageKey = "dgpu-friends-memories";
+const photoGateDialog = document.querySelector("#photo-gate-dialog");
+const photoGateForm = document.querySelector("#photo-gate-form");
+const photoGateStage = document.querySelector(".photo-gate-stage");
+const photoSubmitStage = document.querySelector(".photo-submit-stage");
 const lightbox = document.querySelector("#lightbox");
 const lightboxImage = document.querySelector(".lightbox-image");
 const lightboxCaption = document.querySelector(".lightbox-caption");
@@ -195,7 +199,7 @@ function renderPhotos(filter = "all") {
     title.textContent = photo.caption;
     const arrow = document.createElement("span");
     arrow.setAttribute("aria-hidden", "true");
-    arrow.textContent = "↗";
+    arrow.textContent = "↗︎";
     caption.append(title, arrow);
     button.append(image, caption);
     observeReveal(button);
@@ -375,6 +379,29 @@ document.querySelector("#open-memory-form").addEventListener("click", () => {
 });
 
 document.querySelector(".memory-dialog-close").addEventListener("click", () => memoryDialog.close());
+
+document.querySelector("#open-photo-gate").addEventListener("click", () => {
+  photoGateStage.hidden = false;
+  photoSubmitStage.hidden = true;
+  photoGateForm.reset();
+  document.querySelector("#photo-gate-message").textContent = "";
+  photoGateDialog.showModal();
+});
+
+document.querySelector(".photo-dialog-close").addEventListener("click", () => photoGateDialog.close());
+
+photoGateForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const answer = new FormData(photoGateForm).get("answer").trim().toLocaleLowerCase("ru-RU");
+  if (answer !== "сувханов") {
+    document.querySelector("#photo-gate-message").textContent = "Пока не угадал. Попробуй ещё раз.";
+    return;
+  }
+
+  photoGateStage.hidden = true;
+  photoSubmitStage.hidden = false;
+  photoSubmitStage.querySelector("a").focus();
+});
 
 memoryGateForm.addEventListener("submit", (event) => {
   event.preventDefault();

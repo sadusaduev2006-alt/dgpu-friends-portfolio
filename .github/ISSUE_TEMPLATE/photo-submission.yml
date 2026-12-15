@@ -1,0 +1,34 @@
+name: Предложить фотографию
+description: Предложить фотографию для общего фотоальбома
+title: "[Фото] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        После создания заявки прикрепи фотографию в комментарии: перетащи файл в поле комментария или используй кнопку добавления изображения. Вложение и заявка будут публичны. Фото появится на сайте после ручной проверки и добавления в репозиторий.
+  - type: input
+    id: caption
+    attributes:
+      label: Подпись к фото
+      description: Коротко опиши момент, который запечатлён.
+      placeholder: Например, "После последней пары"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Раздел галереи
+      options:
+        - Вместе
+        - Учёба
+        - Портреты
+        - Разное
+    validations:
+      required: true
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Согласие на публикацию
+      options:
+        - label: Я имею право делиться этой фотографией и получил(а) согласие людей на снимке на её публикацию.
+          required: true
