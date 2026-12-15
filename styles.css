@@ -447,6 +447,11 @@ h2 em {
   gap: 18px;
 }
 
+.photo-load-status {
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .photo-card {
   position: relative;
   min-width: 0;

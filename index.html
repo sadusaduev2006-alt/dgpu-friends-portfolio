@@ -123,10 +123,12 @@
               <button class="filter-button" type="button" data-filter="together" aria-pressed="false">Вместе</button>
               <button class="filter-button" type="button" data-filter="study" aria-pressed="false">Учёба</button>
               <button class="filter-button" type="button" data-filter="portraits" aria-pressed="false">Портреты</button>
+              <button class="filter-button" type="button" data-filter="other" aria-pressed="false">Разное</button>
             </div>
             <span class="photo-count" id="photo-count" aria-live="polite"></span>
           </div>
           <div class="photo-grid" id="photo-grid" aria-live="polite"></div>
+          <p class="photo-load-status" id="photo-load-status" role="status" hidden></p>
           <div class="photo-submission">
             <p>Есть фото, которого не хватает в альбоме?</p>
             <button class="button button-light" id="open-photo-gate" type="button">
@@ -258,8 +260,8 @@
         <p class="section-kicker"><span>ПРЕДЛОЖЕНИЕ ДЛЯ АЛЬБОМА</span></p>
         <h2>Отправить фото</h2>
         <p class="memory-dialog-copy">
-          Откроется GitHub. Создай заявку, затем прикрепи фотографию в комментарии к ней.
-          После проверки мы вручную добавим её в альбом.
+          Откроется GitHub. Создай заявку, затем прикрепи фотографию в комментарии.
+          Подходящее фото автоматически попадёт в альбом после обработки.
         </p>
         <a
           class="button button-light"
@@ -269,7 +271,7 @@
         >
           Перейти в GitHub <span aria-hidden="true">↗︎</span>
         </a>
-        <p class="photo-submission-note">Заявка и загруженное фото будут публичны. Публикуй снимки только с согласия изображённых на них людей.</p>
+        <p class="photo-submission-note">Заявка и фото будут публичны. Принимаются JPG, PNG и WebP до 2 МБ. Публикуй снимки только с согласия изображённых на них людей.</p>
       </div>
     </dialog>
 

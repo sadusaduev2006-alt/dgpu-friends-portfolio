@@ -153,6 +153,7 @@ const photos = [
 
 const grid = document.querySelector("#photo-grid");
 const count = document.querySelector("#photo-count");
+const photoLoadStatus = document.querySelector("#photo-load-status");
 const filterButtons = document.querySelectorAll(".filter-button");
 const hero = document.querySelector(".hero");
 const heroImage = document.querySelector("#hero-image");
@@ -208,6 +209,39 @@ function renderPhotos(filter = "all") {
   });
 
   count.textContent = `${visiblePhotos.length} фото`;
+}
+
+async function loadSubmittedPhotos() {
+  try {
+    const response = await fetch("assets/community-photos.json", { cache: "no-store" });
+    if (!response.ok) throw new Error(`Photo manifest request failed: ${response.status}`);
+
+    const submittedPhotos = await response.json();
+    if (!Array.isArray(submittedPhotos)) throw new TypeError("Photo manifest is not a list.");
+
+    const safePhotos = submittedPhotos.filter((photo) =>
+      photo
+      && typeof photo.src === "string"
+      && /^assets\/community-photos\/[A-Za-z0-9._-]+\.(?:jpe?g|png|webp)$/i.test(photo.src)
+      && typeof photo.alt === "string"
+      && typeof photo.caption === "string"
+      && ["together", "study", "portraits", "other"].includes(photo.category),
+    );
+    if (safePhotos.length !== submittedPhotos.length) {
+      throw new TypeError("Photo manifest contains an invalid entry.");
+    }
+
+    photos.push(...safePhotos);
+    if (safePhotos.length === 0) return;
+
+    const activeFilter = document.querySelector(".filter-button.is-active")?.dataset.filter || "all";
+    renderPhotos(activeFilter);
+    showHeroPhoto(currentHeroPhoto);
+  } catch (error) {
+    photoLoadStatus.hidden = false;
+    photoLoadStatus.textContent = "Не удалось загрузить новые фотографии. Попробуйте обновить страницу.";
+    console.error("Could not load submitted photos:", error);
+  }
 }
 
 function openLightbox(index) {
@@ -497,4 +531,5 @@ setupRevealAnimations();
 setupHeroParallax();
 renderPhotos();
 renderMemories();
+loadSubmittedPhotos();
 startHeroAutoplay();
